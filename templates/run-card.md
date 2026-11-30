@@ -1,0 +1,68 @@
+# Run card
+
+**Use when:** any task worth reviewing afterwards. Fill it in before writing the prompt.
+
+**How to fill it in:** replace each `{{placeholder}}`; where options are separated by `|`, keep
+one. The groups follow the [overview](../docs/00-overview.md): the four boundaries, then the run
+plan, then the session settings. Boundaries and plan are restated in the prompt. Session settings
+are applied in the tool by whoever starts the session.
+
+```text
+RUN CARD
+Task:             {{one sentence describing the finished result}}
+Where:            {{repository}}, {{branch or worktree}}
+Session:          fresh | continuing | from a handoff note | independent review
+
+Scope
+May change:       {{paths, components or systems}}
+Must not change:  {{interfaces, files, behaviours, existing uncommitted work}}
+Ownership:        maintenance | architecture inside {{paths}}; fixed: {{contracts that must not change}}
+
+Authority
+Mode:             investigate | propose | change | review
+Git and release:  commit {{yes or no}}, push {{yes or no}}, pull request {{yes or no}}, release {{yes or no}}
+
+Proof
+Done when:        {{observable conditions, and the verification rung required}}
+Checks:           {{commands the session runs, and the evidence to capture}}
+
+Exit
+Pause when:       the standard triggers | the standard triggers, and {{task-specific trigger}}
+If it misses:     {{what to try next, and how many attempts before stopping}}
+
+Plan (also stated in the prompt)
+Packaging:        master | master, with a surgical gate before {{the exact action}}
+Topology:         single thread | subagents ({{count}}: {{purpose of each}}) | parallel tasks ({{list}})
+Checkpoints:      none | plan first (Plan mode) | {{where the run pauses, and what evidence it shows}}
+Unit of work:     the whole task | each {{item}}, checked by {{check}}
+
+Session settings (applied in the tool)
+Model:            {{tier}} ({{model as your client names it}})
+Effort:           {{level}}
+Speed:            standard | fast | ultrafast
+Environment:      local | worktree | cloud ({{environment name}})
+Sandbox:          read-only | workspace-write ({{extra writable roots | none}}; network {{on or off}})
+Approvals:        on-request, reviewed by user | on-request, auto-review | never
+Availability:     {{how and when you confirmed these in your environment | assumed}}
+```
+
+## Field notes
+
+| Field | Guidance |
+| --- | --- |
+| Task | A result, not an activity. If you need "and", you may have two work items. |
+| Session | Whether this run continues an existing chat or starts clean. A fork is not a fresh session. A review is always a fresh session. See [sessions](../docs/05-workspace-isolation.md#sessions-continue-start-fresh-or-hand-over). |
+| Ownership | Maintenance is the default: smallest change, existing structure kept. Architecture needs named paths and the contracts that stay fixed. See [ownership](../docs/04-authority-and-safety.md#ownership-maintenance-or-architecture). |
+| Mode | Sets the ceiling for the run. See [authority and safety](../docs/04-authority-and-safety.md#task-mode). |
+| Git and release | Name the target next to each "yes": which branch, which remote, which repository. "Release" covers merge, tag, publish and deploy. |
+| Done when | Include the [verification rung](../docs/06-verification.md#the-verification-ladder) you require. |
+| Pause when | The standard triggers are the ones in the [execution prompt](execution-prompt.md)'s `<stop_and_ask>` block. Add one only if the task needs it. |
+| If it misses | For example "fix the brief, then effort one level up; 2 attempts; then stop and report". See [fallback](../docs/07-fallback-and-escalation.md). |
+| Packaging | Master is the default for every task, small or large. A surgical gate names one action that waits for your approval. See [packaging](../docs/02-topology-and-strategy.md#packaging-how-much-one-brief-carries). |
+| Topology | For subagents, one purpose per agent, and whether they are read-only. If you choose Ultra, write "subagents, proactive". |
+| Checkpoints, Unit of work | Together these are the [execution strategy](../docs/02-topology-and-strategy.md#execution-strategy). Most tasks keep both defaults. |
+| Model | Tier first, so the card still makes sense after the next release. This is the session's model, set in the tool. |
+| Effort | Set it explicitly even when it equals the default. Use the config value (`low`, `medium`, `high`, `xhigh`, `max`). |
+| Environment | Cloud means the repository and the secrets you configure live in a cloud environment for the task. Decide that per repository. |
+| Sandbox, Approvals | The tool's enforcement of part of the authority. See [sandbox and approvals](../docs/04-authority-and-safety.md#sandbox-and-approvals-enforcement-not-permission). |
+| Availability | For example "`/model` and `/status` in this session, today". "Assumed" is an honest answer and a flag. |
