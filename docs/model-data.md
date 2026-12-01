@@ -1,6 +1,7 @@
 # Model and platform data (volatile)
 
-**Verified: 2026-11-30**, by reading the linked OpenAI pages on that date.
+**Verified: 2026-12-01**, by reading the linked OpenAI pages (all of them on 2026-11-30; the
+sandbox, approval and non-interactive pages again on 2026-12-01).
 
 This is the only file in the playbook that names model versions, model identifiers, and the
 current values of product settings. Everything here is a snapshot of vendor documentation, not
@@ -28,10 +29,10 @@ page.
 The tier names and the mapping are this playbook's. OpenAI does not use them.
 
 The vendor's [model selection](https://learn.chatgpt.com/docs/model-selection) guide gives its
-starting point: "For most tasks in ChatGPT Work or Codex, start with **GPT-6.2 Sol**. Choose
-**GPT-6.2 Astra** for complex projects." It recommends GPT-6 Luna for small, repeatable tasks and
-GPT-6.1 Terra "when the task requires visual reasoning, such as navigating browser or desktop
-apps". Terra is not part of the tier mapping. Earlier models (for example GPT-6.1 Sol and GPT-6
+starting point as separate recommendations: "For most tasks in ChatGPT Work or Codex, start with
+**GPT-6.2 Sol**", and "Choose **GPT-6.2 Astra** for complex projects". It recommends GPT-6 Luna
+for small, repeatable tasks and GPT-6.1 Terra "when the task requires visual reasoning, such as
+navigating browser or desktop apps". Terra is not part of the tier mapping. Earlier models (for example GPT-6.1 Sol and GPT-6
 Astra) are also listed on the models page.
 
 GPT-6.2 Astra and GPT-6.2 Sol launched in ChatGPT Work, Codex and the API on November 17, 2026
@@ -112,7 +113,8 @@ pricing for API key use.
 | Fact | Source |
 | --- | --- |
 | Sandbox modes are `read-only`, `workspace-write` and `danger-full-access`; the sandbox applies to spawned commands, not only to file edits | [Sandbox](https://learn.chatgpt.com/docs/sandboxing) |
-| Approval policies are `on-request`, `never`, and a granular policy; `untrusted` is no longer a selectable approval policy and `on-failure` is deprecated | [Sandbox](https://learn.chatgpt.com/docs/sandboxing), [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) |
+| Approval policies are `on-request`, `never`, and a granular policy; `untrusted` is no longer a selectable approval policy | [Sandbox](https://learn.chatgpt.com/docs/sandboxing), [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) |
+| The configuration reference's description of `approval_policy` says "`on-failure` is deprecated" and recommends `on-request` for interactive runs and `never` for non-interactive runs | [Configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) |
 | `approvals_reviewer` is `user` by default; `auto_review` sends eligible approval requests to an automated reviewer ("Approve for me") and does not change the sandbox boundary | [Sandbox](https://learn.chatgpt.com/docs/sandboxing), [permission modes](https://learn.chatgpt.com/docs/permission-modes) |
 | In a version-controlled folder Codex recommends `workspace-write` with `on-request`; in other folders, `read-only`; it may start read-only until you trust the directory | [Agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security) |
 | Network access is off by default in `workspace-write` | [Agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security) |
@@ -121,6 +123,9 @@ pricing for API key use.
 | `--dangerously-bypass-approvals-and-sandbox` (alias `--yolo`) runs with no sandbox and no approvals | [Agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security) |
 | Rules allow, prompt for or forbid command prefixes outside the sandbox | [Sandbox](https://learn.chatgpt.com/docs/sandboxing), [rules](https://learn.chatgpt.com/docs/agent-configuration/rules) |
 | `codex exec` runs in a `read-only` sandbox by default and requires a Git repository unless `--skip-git-repo-check` is passed; `--trust` loads a project's configuration and project MCP servers, which can run commands outside the sandbox | [Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode) |
+| `codex exec --approve-for-me` routes approval requests "through automatic review with the workspace-write sandbox"; `--full-auto` is no longer supported | [Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode) |
+| Automatic review applies only when approvals are interactive (`on-request` or a granular policy); with `never` there is nothing to review. It evaluates only actions that already need approval, does not change the sandbox boundary, and on a denial tells the agent not to pursue the same outcome by a workaround | [Auto-review](https://learn.chatgpt.com/docs/sandboxing/auto-review), [agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security) |
+| In non-interactive flows, or whenever a run cannot surface a fresh approval, an action that needs new approval fails and the error is returned | [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) |
 | `AGENTS.md` discovery: a global file, then one file per directory from the project root to the current directory, concatenated root first, up to `project_doc_max_bytes` (32 KiB by default) | [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) |
 | Skills load from `.agents/skills` in each directory from the current one up to the repository root, from `~/.agents/skills`, and from system locations; a skill is a folder with a `SKILL.md` that has `name` and `description` front matter | [Build skills](https://learn.chatgpt.com/docs/build-skills) |
 | Current releases enable subagent workflows by default; local Codex delegates when asked or when `AGENTS.md` or skill instructions request it; Ultra delegates proactively; subagents inherit the sandbox and approval settings | [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) |
@@ -136,12 +141,14 @@ pricing for API key use.
 | Web search uses a cached index by default, which reduces exposure to prompt injection; results are to be treated as untrusted | [Agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security) |
 | Features carry maturity labels: under development, experimental, beta, stable, deprecated | [Feature maturity](https://learn.chatgpt.com/docs/feature-maturity) |
 
-Observed in the author's environment on the verification date: `codex --help` from
-`codex-cli 0.169.0` listed the sandbox values `read-only`, `workspace-write` and
-`danger-full-access`, and the approval values `on-request` and `never`; `codex exec --help` from
-the same version listed `--sandbox` and `--model` but no approval flag, consistent with
-non-interactive runs not stopping for approval. That is one client version on one machine; the
-pages above are the reference.
+Observed in the author's environment with `codex-cli 0.169.0` (re-checked 2026-12-01):
+`codex --help` listed the sandbox values `read-only`, `workspace-write` and `danger-full-access`,
+the approval values `on-request` and `never` for `--ask-for-approval`, and the flags
+`--approve-for-me` and `--dangerously-bypass-approvals-and-sandbox`. `codex exec --help` listed
+`--sandbox`, `--approve-for-me` ("Route approval requests through automatic review using the
+workspace-write sandbox") and `--dangerously-bypass-approvals-and-sandbox`, but not
+`--ask-for-approval`. That is one client version on one machine; the pages above are the
+reference.
 
 ## Re-verifying this file
 

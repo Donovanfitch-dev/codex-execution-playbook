@@ -37,7 +37,7 @@ Done when:        the report gives a verdict, checks each criterion with a resul
 Checks:           pytest tests/auth -q; reading git diff main...fix/reset-token-single-use
 
 Exit
-Pause when:       not applicable: the run is non-interactive; anything needing approval fails
+Pause when:       not applicable: the run is non-interactive, without --approve-for-me; anything needing approval fails
 If it misses:     re-run once with a corrected brief; otherwise review by hand
 
 Plan (also stated in the prompt)
@@ -52,7 +52,7 @@ Effort:           high
 Speed:            standard
 Environment:      local, non-interactive (codex exec)
 Sandbox:          read-only
-Approvals:        none possible: the run is non-interactive, so anything needing approval fails
+Approvals:        none: non-interactive without --approve-for-me, so anything needing approval fails
 Availability:     codex --version and a one-line codex exec probe before the run, 2026-11-30
 ```
 
@@ -64,6 +64,9 @@ Availability:     codex --version and a one-line codex exec probe before the run
   sandbox by default, and the vendor's subagents page notes that when a run cannot surface an
   approval, an action that needs one fails. Nothing can be approved by accident because no one is
   there to approve it. The flag is still written out, so the command says what it does.
+- **No `--approve-for-me`.** That flag would send approval requests to automatic review and run
+  with the `workspace-write` sandbox, so the reviewer could write. A read-only review has nothing
+  that needs approving.
 - **Advanced tier at high effort.** A reviewer should be at least as capable as the author, and
   the author ran on the Advanced tier.
 - **Criteria, not the story.** The brief lists the done conditions from example 5 and the agreed

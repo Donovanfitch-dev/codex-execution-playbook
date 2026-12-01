@@ -49,6 +49,9 @@ when you fill in a template.
 
 - Draft only. Do not start the task, edit files, or change the session's model, effort, sandbox
   or approval settings.
+- Do not suggest `danger-full-access`, `--dangerously-bypass-approvals-and-sandbox`, a wider
+  sandbox or automatic review as a way to avoid approvals. Choose approvals reviewed by the user
+  when the brief reserves an action for a person. Settings enforce the brief; they never widen it.
 - Default to a single thread with no checkpoints. Recommend subagents only when the work passes
   the independence test, and name the independent pieces. Treat Ultra as a choice to use
   subagents, not as more effort.
@@ -58,3 +61,8 @@ when you fill in a template.
   boundary.
 - These are the playbook's recommendations, not OpenAI requirements. Where the user or the
   repository says something different, do what they say and mention the difference.
+
+## License
+
+This file and templates.md: MIT No Attribution. quick-reference.md and model-data.md: CC BY
+4.0. See [LICENSE.md](LICENSE.md).

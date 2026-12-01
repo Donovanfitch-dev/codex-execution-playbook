@@ -163,6 +163,13 @@ Recommendations:
 - **`never` removes the question, not the boundary.** With `--ask-for-approval never`, Codex does
   not stop to ask; an action that needs approval fails instead. That suits non-interactive runs
   with a narrow sandbox. Do not choose it to get past a gate the brief requires.
+- **Non-interactive runs have two approval behaviours.** A plain `codex exec` run has no one to
+  answer a request: an action that needs new approval fails and the error comes back.
+  `codex exec --approve-for-me` instead sends those requests to automatic review, and runs with
+  the `workspace-write` sandbox rather than the `read-only` default. Automatic review judges
+  whether one requested action is safe enough; it does not know what your brief reserved for
+  you, and it is not the task owner. Use it only when every action the brief leaves to "ask
+  first" may be decided by the reviewer, and never for a run with a surgical gate.
 - **Never use these to get around a boundary:** `--dangerously-bypass-approvals-and-sandbox` (also
   `--yolo`) and `--sandbox danger-full-access` remove the sandbox; `--add-dir` widens what is
   writable; `--trust` marks a project trusted, which loads its configuration and project MCP

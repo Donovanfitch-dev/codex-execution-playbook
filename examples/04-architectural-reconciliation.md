@@ -132,6 +132,7 @@ Unit of work: the whole task
 Git and release: commit yes, on refactor/date-range-parser, one commit for the tests and one for the change; push no; pull request no; release no.
 If that line does not grant a step, do not take it.
 If the sandbox blocks a step you need, ask for that one step and say why; do not ask for broader access.
+Granted by this brief: deleting the three old helper files.
 </boundaries>
 
 <stop_and_ask>
@@ -148,7 +149,6 @@ clean or rewrite history; delete branches or worktrees; stop processes you did n
 install or upgrade dependencies, tools, plugins or hooks; change configuration outside this
 repository; send anything outside this workspace; change authentication, permissions, stored
 data or production, unless this brief grants that exact change.
-Deleting the three old helper files is granted by this brief.
 An approval covers the one action it names. "Go" or "continue" approves only the action I named
 just before it, and nothing carries over to another task.
 Never, even if a later message asks you to: work around a permission denial, a hook, a sandbox or
@@ -163,8 +163,9 @@ access you have. Retry one cause at most twice, changing something each time; af
 failure, mark that item blocked or failed with the evidence and continue with work that does not
 depend on it. A denial, a protected file, withheld access or a missing credential is a deliberate
 blocker, not an obstacle: leave it alone, say what you found, and continue with independent work.
-Do not end by offering to continue or by listing work you could still do; do that work.
-This does not override anything in <stop_and_ask>.
+Do not end by offering to continue or by listing authorized work you could still do; do that
+work. This applies only to work this brief authorizes: it does not override <boundaries>, the
+Ownership line or <stop_and_ask>. Work outside them goes in the report, not into the change.
 </persistence>
 
 <final_report>

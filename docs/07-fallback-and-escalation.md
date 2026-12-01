@@ -25,8 +25,10 @@ Two rules keep this honest:
   whether to continue while authorized work remains. It should do that work. Stopping early is
   right only when the rest depends on you or on a deliberate blocker.
 
-None of this overrides the pause triggers or the actions that need asking first. Text that makes
-a model persist also makes it ask less often, which is why the execution prompt places its
+None of this overrides the scope, the ownership line, the pause triggers or the actions that need
+asking first. Persistence covers the remaining authorized work inside the boundaries; anything
+else a run notices, however worth fixing, goes in the report as a follow-up. Text that makes a
+model persist also makes it ask less often, which is why the execution prompt places its
 `<persistence>` block directly after `<stop_and_ask>`.
 
 ## Classify the miss
@@ -84,7 +86,8 @@ Some endings are the system working as configured. Record them; do not hammer on
 | Outcome | What it means | Handling |
 | --- | --- | --- |
 | A sandbox denial | A command tried to go beyond the sandbox | A deliberate blocker. Ask for that one step with its reason, or report it |
-| A failed action in a non-interactive run | The vendor's subagents page says that when a run cannot surface a fresh approval, an action that needs one fails and the error comes back | Expected with `never`. Report it; widen nothing |
+| An automatic-review denial | The automated reviewer refused one requested action | A deliberate blocker. The vendor's guidance is to take a materially safer path or stop and ask; do not pursue the same outcome another way |
+| A failed action in a non-interactive run | The vendor's subagents page says that when a run cannot surface a fresh approval, an action that needs one fails and the error comes back | Expected with `never` and with a plain `codex exec` run. Report it; widen nothing, and do not re-run with `--approve-for-me` to get it through |
 | A paused task | The vendor's security page says that on some models, safety monitoring can pause a task, possibly after the activity that triggered it, and that on some surfaces the task ends instead | Read the notice and any findings before resuming; resume only when the task can safely continue |
 | A declined request | The model or a safety system declined | Record it and the reason given. Do not reword, re-encode or resubmit it to get it through. A different route is your decision, made deliberately |
 | A full context window | The conversation is too long | Compaction keeps it going; at a natural boundary, hand over to a fresh session instead |
