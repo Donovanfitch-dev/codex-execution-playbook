@@ -6,6 +6,32 @@ All notable changes to this project are recorded here. The format follows
 of a template field or a tier, a minor version adds guidance or templates, and a patch version
 corrects text or refreshes the model data.
 
+## [1.0.2] - 2026-12-14
+
+Model data refresh for GPT-6.3 Astra. No template field, tier or piece of guidance changes
+meaning.
+
+### Changed
+
+- Model data re-verified against every linked OpenAI page on 2026-12-14. The Advanced tier now
+  maps to GPT-6.3 Astra (`gpt-6.3-astra`), released on December 11, 2026; GPT-6.2 Astra is listed
+  as an earlier model. The model-selection quotes, the starting effort for GPT-6.3 Astra, the
+  effort labels by plan and the Fast mode models are updated.
+- Model data adds Persistent mode for GPT-6.3 Astra: off by default, effort fixed while active,
+  can rest and resume on its own, and can use substantially more tokens. On supported models
+  `/goal` turns it on. It also records that Codex CLI 0.177.3 made GPT-6.3 Astra the default
+  model of the bundled catalog, so a session that does not name a model can change model with a
+  client update.
+- Examples 3 to 6 name GPT-6.3 Astra as the Advanced tier model, and example 6 uses
+  `codex exec --model gpt-6.3-astra`.
+
+### Fixed
+
+- Model data: the maximum context set with `model_context_window` is 872,000 tokens for
+  GPT-6.3 Astra and GPT-6.2 Sol, not 1 million.
+- Model data: a usage example the vendor's models page no longer carries is replaced with one
+  from the pricing page.
+
 ## [1.0.1] - 2026-12-01
 
 Maintenance. Corrections to the checker, the documentation and the single-file edition; no

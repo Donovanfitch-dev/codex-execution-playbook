@@ -47,7 +47,7 @@ Checkpoints:      none
 Unit of work:     each criterion, checked and reported one by one
 
 Session settings (applied in the tool)
-Model:            Advanced (GPT-6.2 Astra)
+Model:            Advanced (GPT-6.3 Astra)
 Effort:           high
 Speed:            standard
 Environment:      local, non-interactive (codex exec)
@@ -77,7 +77,7 @@ Availability:     codex --version and a one-line codex exec probe before the run
 Saved as `review-brief.txt` and run from the repository root:
 
 ```bash
-codex exec --model gpt-6.2-astra --sandbox read-only - < review-brief.txt
+codex exec --model gpt-6.3-astra --sandbox read-only - < review-brief.txt
 ```
 
 The brief:

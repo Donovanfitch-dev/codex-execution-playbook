@@ -52,7 +52,7 @@ Checkpoints:      none besides the gate
 Unit of work:     the whole task
 
 Session settings (applied in the tool)
-Model:            Advanced (GPT-6.2 Astra)
+Model:            Advanced (GPT-6.3 Astra)
 Effort:           high
 Speed:            standard
 Environment:      worktree
