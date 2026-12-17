@@ -85,6 +85,19 @@ The desktop app can stage, commit, push and open a pull request from its diff pa
 tasks can open pull requests. Those are the same rungs, taken through a button. They need the
 same grant.
 
+## Mission-level authorization
+
+Consolidate foreseeable permissions at mission initiation: exact effects, target, scope, risk,
+acceptance gates, correction allowance and release terms. A conditional grant can cover several
+named steps upfront; each step still requires its own explicit grant and its stated conditions
+to be satisfied on the exact candidate. Verify every gate before acting. A passed check is
+evidence, not a grant; no implied permission carries across missions, providers or sessions.
+
+Ask within the executing session only for an actual authority gap, scope or risk decision,
+exhausted correction budget, unresolved blocker or release explicitly reserved to the owner.
+Keep safety controls and existing ask-first requirements intact; compression never overrides
+an enforced denial. When the owner answers, resume from the authoritative state.
+
 ## What may proceed without asking
 
 Most of a task should not need you. The point of writing authority down is to make the routine
