@@ -37,6 +37,9 @@ when you fill in a template.
    is on a risky surface and no proposal exists yet, draft a propose-mode brief, and say why. If
    the approach is settled and the user wants to approve the risky step, use the gated change,
    with one named gate and its approval sentence.
+For consequential work, use the run card mission extension: one accountable lead, canonical
+   mission record, upfront bounded authority, evidence checkpoints, independent verification and
+   correction budget. Do not require owner relay or approval of routine authorized transitions.
 4. **Fill everything in.** No placeholder braces left. Write all four Git and release steps out
    even when each is "no". Make the done conditions checkable and name the commands. Keep every
    fixed sentence in `<stop_and_ask>` and `<persistence>` word for word; add task-specific
